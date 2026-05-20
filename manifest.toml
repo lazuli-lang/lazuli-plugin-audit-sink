@@ -1,0 +1,18 @@
+name = "@plugin/audit-sink"
+version = "0.1.0"
+module = "github.com/lazuli-lang/lazuli-plugin-audit-sink"
+description = "External-SIEM fan-out for lazuli_audit rows - Splunk HEC, Datadog Logs, Elastic, S3+Athena."
+status = "in-development"
+maintainer = "lazuli-core@anthropic.com"
+implements = ["audit.Sink"]
+
+[env]
+required = []
+optional = ["SPLUNK_HEC_URL", "SPLUNK_HEC_TOKEN", "DATADOG_API_KEY", "ELASTIC_URL", "ELASTIC_API_KEY", "S3_AUDIT_BUCKET"]
+
+[vendors]
+supported = ["splunk-hec", "datadog-logs", "elastic", "s3-athena"]
+default = "splunk-hec"
+
+[audit]
+findings_closed = ["lazuli-cyber-owasp-2026-05-20:CRIT-2"]

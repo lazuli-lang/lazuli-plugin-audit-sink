@@ -1,0 +1,11 @@
+registry
+  env
+    group audit_sink
+      server SPLUNK_HEC_URL: Url required in production
+      server SPLUNK_HEC_TOKEN: Secret required in production
+
+  bindings
+    audit_sink: AuditSink
+      adapter @plugin/audit-sink
+      endpoint env.SPLUNK_HEC_URL
+      auth keys env.SPLUNK_HEC_TOKEN
